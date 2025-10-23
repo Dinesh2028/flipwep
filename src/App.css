@@ -36,3 +36,64 @@
     transform: rotate(360deg);
   }
 }
+
+.animated-background {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-sphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.gradient-sphere.sphere-1 {
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.3) 0%, transparent 50%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.gradient-sphere.sphere-2 {
+  background-image:
+    radial-gradient(circle at 60% 90%, rgba(255, 87, 108, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 10% 60%, rgba(79, 172, 254, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, rgba(0, 242, 254, 0.2) 0%, transparent 50%);
+  animation: floatReverse 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(20px) rotate(-180deg);
+    opacity: 0.5;
+  }
+}
+
+.particle {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+}
